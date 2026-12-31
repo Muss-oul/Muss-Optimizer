@@ -1,0 +1,11 @@
+# Écris la valeur après le signe =. Une ligne vide après = masque le bouton.
+# Liens : adresses complètes qui commencent par https://
+youtube=
+tiktok=
+twitch=
+instagram=
+# Salon d'aide (sinon le bouton ouvre ton serveur) : clic droit sur le salon > Copier le lien
+support=
+# Identifiant du rôle VIP : Discord > Paramètres > Avancés > Mode développeur,
+# puis clic droit sur le rôle > Copier l'identifiant
+role_vip=

@@ -1,0 +1,5 @@
+# Une annonce par paragraphe : la première ligne est le titre.
+# Laisse une ligne vide entre deux annonces. Les lignes avec # sont ignorées.
+
+Bienvenue sur Muss Optimization
+Rejoins le serveur Discord pour suivre les nouveautés.
