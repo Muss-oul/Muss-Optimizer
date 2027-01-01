@@ -1,0 +1,39 @@
+name: Classement de la semaine
+
+on:
+  schedule:
+    # Dimanche 18 h 17 UTC : 19 h 17 en France l'hiver, 20 h 17 l'été
+    - cron: "17 18 * * 0"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Test avec la semaine en cours (sans notification)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  annonce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - run: pip install "pillow==11.*"
+      - run: python classement_bot.py
+        env:
+          CLASSEMENT_URL: ${{ secrets.CLASSEMENT_URL }}
+          CLASSEMENT_CLE: ${{ secrets.CLASSEMENT_CLE }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          EN_COURS: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+      # GitHub coupe les tâches planifiées d'un dépôt resté 60 jours sans activité
+      - name: Garder la planification active
+        if: always()
+        run: gh workflow enable classement.yml -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
